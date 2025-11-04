@@ -18,7 +18,7 @@ This repository contains conda environment configuration files for Data Engineer
 
 New environments are created when packages are added, removed, or upgraded. Once an environment specification is defined and published in a YAML file, we consider it immutable. Any changes require creating a new environment to ensure environments are reproducible and maintainable.
 
-The naming convention for environments follows the format <i>E</i> (for Environment) followed by a three-digit number in sequence, continuing from the most recent environment. For example, <i>E001</i> is followed by <i>E002</i>.
+The naming convention for environments follows the format *E* (for Environment) followed by a three-digit number in sequence, continuing from the most recent environment. For example, *E001* is followed by *E002*.
 
 ## I'm new here where do I start?
 
@@ -34,19 +34,19 @@ If you are setting up the environment in a Docker container you might find these
 
 ## Conda Environments
 
-The <i>yml</i> folder contains anaconda environment yml files and a read me that describes at a high level their contents.
+The *yml* folder contains anaconda environment yml files and a read me that describes at a high level their contents.
 
 ## How do I add my own changes to an environment?
 Once created and published we consider environments to be immutable. When making any alterations or additions please submit the new environment via a pull request with the new environment numbered sequentially from the highest number environment below.
 
-#### I want to do get serious about deep learning with [PyTorch]("https://pytorch.org/")
+#### I want to get serious about deep learning with [PyTorch](https://pytorch.org/)
 [E041] provides pytorch
 
 
 ## More info
 Each environment is created sequentially numbered to allow for versioning and easy tracking.
 
-e.g. <i>Environment 001</i> which gets called <i>E001</i>
+e.g. *Environment 001* which gets called *E001*
 
 Most of the environments are created by importing a previous environment and updating and adding additional packages. 
 
@@ -58,42 +58,42 @@ The YML files are named as per the environment name followed by the operating sy
 ## Useful commands
 
 #### Create a Conda Environment with default imports:
-<i>conda create --name [env]</i>
+`conda create --name [env]`
 
 #### Create a environment from a yml file
-<i>conda env create -f [filename].yml</i>
+`conda env create -f [filename].yml`
 
 #### Clone an existing conda environment
-<i>conda create --name <new_env> --clone <existing_env></i>
+`conda create --name <new_env> --clone <existing_env>`
 
-#### Update all packages in an enviroment
-<i>conda update --all</i>
+#### Update all packages in an environment
+`conda update --all`
 
-#### Export YML from an existing enviroment
-<i>conda env export -n [venv] > [filename].yml</i>
+#### Export YML from an existing environment
+`conda env export -n [venv] > [filename].yml`
 
 #### Remove  an existing conda environment
-<i>conda env remove -n [venv]</i>
+`conda env remove -n [venv]`
 
 #### List all discoverable environments:
-<i>conda info --envs</i>
+`conda info --envs`
 
 #### Add an ENV kernel to Jupyter (when needed)
-<i>python -m ipykernel install --user</i>
+`python -m ipykernel install --user`
 
 #### More information can be found at
 
 https://conda.io/docs/user-guide/tasks/manage-environments.html
 
 #### Add Channel
-<i>conda config --add channels [channel]
+`conda config --add channels [channel]`
 
 ## Using Mamba
-<i>conda install mamba -n base -c conda-forge<i/>
-<i>mamba install [package_name] -c conda-forge<i/>
+`conda install mamba -n base -c conda-forge`
+`mamba install [package_name] -c conda-forge`
 
 
-## Windows to Linux Diffrences 
+## Windows to Linux Differences 
 
 #### Regex to find the hashes at the end of the yml files:
 =[A-Z]+.*$
@@ -125,7 +125,7 @@ Removing the hashes from a yml file aids the imports into Linux where the compil
 - torchvision 0.2.2 does not support pillow 7+ due to removal of PILLOW_VERSION. See [Github Issue](https://github.com/pytorch/vision/issues/1712)
 
 
-## Enviroments
+## Environments
 
 [MinkowskiEngine](https://github.com/NVIDIA/MinkowskiEngine#cuda-11x)
  pip install -U git+https://github.com/NVIDIA/MinkowskiEngine -v --no-deps --install-option="--blas_include_dirs=${CONDA_PREFIX}/include" --install-option="--blas=openblas"
@@ -159,18 +159,13 @@ To provides:
 * jupyter_contrib_nbextensions
 * ipywidgets
 * widgetsnbextension
-* xlrd
-* sqlite
-* matplotlib
 * nodejs
 * graphviz
 * accelerate
 * kornia
 * wandb
-* matplotlib
 * tqdm
 * webdataset
-* wandb
 * munch
 * onnxruntime
 * einops
@@ -394,7 +389,7 @@ Using channels:
  - seaborn
 
 ### E037
-Created from scrach to provide pytorch 1.8.1
+Created from scratch to provide pytorch 1.8.1
 Using channels:
 1. pytorch
 1. conda-forge
@@ -409,12 +404,10 @@ Packages:
  - pillow
  - tensorboard
  - tensorboardx
- - pillow
  - databricks-cli
  - pycocotools
  - indexed_gzip
  - dask
- - pillow
  - pandas-profiling
  - pyarrow
  - numpy
@@ -430,15 +423,12 @@ Packages:
  - graphviz
  - fastparquet
  - seaborn
- - dask
- - pillow
  - scipy
  - h5py
- - matplotlib
  - jupyter_contrib_nbextensions 
 
 ### E036
-Created from scrach to create QR Codes
+Created from scratch to create QR Codes
 conda-forge:
  - segno
  - qrcode-artistic
@@ -447,7 +437,7 @@ conda-forge:
  - nodejs
 
 ### E035
-Created from scrach as data handler:
+Created from scratch as data handler:
  - [mamba](https://github.com/mamba-org/mamba) (conda-forge)
  - newspaper3k (conda-forge)
  - pyautogui (conda-forge)
@@ -482,7 +472,7 @@ Created from scrach as data handler:
 
 
 ### E034
-Created from scrach using mamba top get TF2.4.1 for GPU. 
+Created from scratch using mamba to get TF2.4.1 for GPU. 
  - [mamba](https://github.com/mamba-org/mamba)
  - tensorflow-gpu=2.4 (anaconda) (available for linux only as of 2021-03-10)
  - tensorboard=2.4.1 (conda-forge)
@@ -766,7 +756,7 @@ It supplies:
 
 ### E015
 Brand new (not cloned from other) environment with unconstrained versions, this expands on E014 and is currently working with Deoldify.
-  - Use <i>pip install ffmpeg-python</i> as the conda version is not working at time of writing
+  - Use `pip install ffmpeg-python` as the conda version is not working at time of writing
   - jupyterlab
   - pytorch
   - matplotlib
@@ -885,12 +875,12 @@ Intended as a generic environment for basic Analytics and Data Science
 - xlrd
 - Jupyter
 - tensorflow=1.6
-- pip imports not working so import E006 then run <i>pip install opencv-contrib-python</i>
+- pip imports not working so import E006 then run `pip install opencv-contrib-python`
 
 ### E005
 - All from E002
 - xlrd
-- pip imports not working so import E005 then run pip install <i>opencv-contrib-python</i>
+- pip imports not working so import E005 then run `pip install opencv-contrib-python`
 
 ### E004
 - All from E001
@@ -899,7 +889,7 @@ Intended as a generic environment for basic Analytics and Data Science
 ### E003
 - All from E002
 - pyro-ppl
-- pip imports not working so import E003 then run <i>pip install pyro-ppl</i>
+- pip imports not working so import E003 then run `pip install pyro-ppl`
 
 ### E002
 - All from E001
